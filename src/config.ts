@@ -12,7 +12,7 @@ export type Config = z.infer<typeof schema>
 export type Complete = Required<Omit<Config, 'token'>>
 
 /** Whether the setup offers the public panel. The branch `public-mode` has it on. A panel that is already public keeps working either way. */
-export const PUBLIC_MODE: boolean = false
+export const PUBLIC_MODE: boolean = true
 
 /** The time zone for days, opening hours and birthdays. */
 export const time = { zone: 'Europe/Berlin' }
