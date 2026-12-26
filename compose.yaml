@@ -1,0 +1,22 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Only this computer, for a web server or an SSH tunnel. In a home network: PANEL_BIND=0.0.0.0
+      # Never do that on a rented server: Docker can hide where visitors come from.
+      - "${PANEL_BIND:-127.0.0.1}:8080:8080"
+    # Handed on only when they are set, here in the terminal or in a file named .env. See the README.
+    environment:
+      - PANEL_ALLOW
+      - PANEL_NAMES
+      - PANEL_PROXIES
+      - DISCORD_TOKEN
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  data:

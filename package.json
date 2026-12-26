@@ -1,0 +1,44 @@
+{
+  "name": "gnome-manager",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Self-hosted Discord bot with a web panel",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": "github:mogelpeter/gnome-manager",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node dist/server.cjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "test": "vitest run --dir test",
+    "preview": "esbuild test/preview.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/preview.mjs --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url)\" --external:zlib-sync --external:bufferutil --external:utf-8-validate --external:erlpack && node dist/preview.mjs",
+    "build:server": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/server.cjs --external:zlib-sync --external:bufferutil --external:utf-8-validate --external:erlpack",
+    "build:web": "vite build web && node scripts/licences.mjs dist/web/licences.txt . fastify @fastify/static croner discord.js zod react react-dom emoji-mart @emoji-mart/data @fontsource-variable/figtree",
+    "build": "npm run build:server && npm run build:web",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "croner": "^11.2.0",
+    "discord.js": "^14.29.0",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@emoji-mart/data": "^1.2.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "emoji-mart": "^5.6.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+.env
+*.db
+*.db-*
+config.json
+
+# Installation on the own server
+deploy/
